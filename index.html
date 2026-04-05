@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CD Benefit Summary — Closing Disclosure Analyzer</title>
+  <meta name="description" content="Upload a Closing Disclosure PDF and instantly compute your loan cost savings and escrow benefit summaries — Part 1 and Part 2 calculations, step by step." />
+
+  <!-- Google Fonts + Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- pdf.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <header>
+    <div class="header-badge">
+      <span>📄</span> Closing Disclosure Analyzer
+    </div>
+    <h1>CD Benefit Summary</h1>
+    <p class="subtitle">
+      Upload any Closing Disclosure PDF and get an instant, step-by-step
+      breakdown of both cost savings and escrow benefits.
+    </p>
+  </header>
+
+  <!-- ── Upload Zone ───────────────────────────────────────── -->
+  <div class="upload-zone" id="drop-zone" role="button" tabindex="0"
+       aria-label="Upload your Closing Disclosure PDF">
+    <div class="upload-icon">📄</div>
+    <p class="upload-title">Drop your Closing Disclosure PDF here</p>
+    <p class="upload-sub">Supports standard Closing Disclosure forms · PDF only</p>
+    <button class="btn-primary" id="upload-btn" type="button">
+      <span>📂</span> Choose PDF File
+    </button>
+    <input type="file" id="file-input" accept=".pdf" aria-label="Select a PDF file" />
+  </div>
+
+  <!-- Status + Error -->
+  <p id="status-msg" aria-live="polite"></p>
+  <div id="error-box" role="alert"></div>
+
+  <!-- Loader -->
+  <div id="loader" aria-live="polite">
+    <div class="spinner"></div>
+    <span class="loader-text" id="status-msg-inner">Parsing PDF…</span>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       RESULTS
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="results" aria-label="Benefit Summary Results">
+
+    <!-- File name bar -->
+    <div class="file-name-bar">
+      <span>📁</span>
+      <span id="file-label">—</span>
+    </div>
+
+    <!-- ── Part 1 Card ──────────────────────────────────────── -->
+    <div class="section-card">
+      <div class="card-header">
+        <div class="card-header-content">
+          <p class="part-number">Part 1</p>
+          <h2 class="card-title">Savings Depicted by Cost</h2>
+          <p class="card-desc">How Benefits Are Received — Sections A · B · C · D · E &amp; Lender's Credit</p>
+        </div>
+        <div>
+          <div class="benefit-badge" id="benefit1-badge">—</div>
+          <p class="benefit-note" id="benefit1-note"></p>
+        </div>
+      </div>
+      <div class="data-table-wrap">
+        <table aria-label="Part 1 Cost Breakdown">
+          <tbody id="part1-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── Part 2 Card ──────────────────────────────────────── -->
+    <div class="section-card">
+      <div class="card-header">
+        <div class="card-header-content">
+          <p class="part-number">Part 2</p>
+          <h2 class="card-title">Savings Depicted by Escrows &amp; Payoff</h2>
+          <p class="card-desc">Sections F · G · Payoff Lines · Principal Reduction &amp; Cash to Close</p>
+        </div>
+        <div>
+          <div class="benefit-badge" id="benefit2-badge">—</div>
+          <p class="benefit-note" id="benefit2-note"></p>
+        </div>
+      </div>
+      <div class="data-table-wrap">
+        <table aria-label="Part 2 Escrow Breakdown">
+          <tbody id="part2-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </section><!-- /results -->
+
+  <!-- ── Footer ───────────────────────────────────────────── -->
+  <footer>
+    <p>CD Benefit Summary Analyzer &nbsp;·&nbsp; All calculations run locally in your browser.</p>
+    <p>No data is uploaded to any server. Dollar values extracted from the CD PDF using pdf.js.</p>
+  </footer>
+
+</div><!-- /container -->
+
+<!-- Scripts (order matters: dependencies before app) -->
+<script src="js/parser.js"></script>
+<script src="js/extractor.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/formatter.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
